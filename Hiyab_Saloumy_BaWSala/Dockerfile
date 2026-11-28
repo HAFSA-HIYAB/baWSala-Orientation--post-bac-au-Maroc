@@ -1,7 +1,7 @@
 FROM swipl:stable
 WORKDIR /app
-COPY base_connaissances.pl moteur_orientation.pl serveur.pl ./
-COPY web ./web
+COPY Hiyab_Saloumy_BaWSala/base_connaissances.pl Hiyab_Saloumy_BaWSala/moteur_orientation.pl Hiyab_Saloumy_BaWSala/serveur.pl ./
+COPY Hiyab_Saloumy_BaWSala/web ./web
 ENV PORT=8080
 EXPOSE 8080
 CMD ["swipl", "-s", "serveur.pl", "-g", "demarrer_prod", "-t", "halt"]
