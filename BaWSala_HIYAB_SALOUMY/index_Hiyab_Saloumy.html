@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BaWSala (بوصلة) · Orientation après le bac au Maroc</title>
+  <meta name="description" content="Trouvez la formation qui vous correspond après le bac au Maroc, avec des conseils expliqués." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="alternate icon" href="favicon_Hiyab_Saloumy.ico" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest_Hiyab_Saloumy.webmanifest" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="stylesheet" href="style_Hiyab_Saloumy.css" />
+</head>
+<body>
+  <!-- Header / Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <div class="logo-icon has-img"><img src="icons/icon.svg" alt="BaWSala" /></div>
+        <div class="brand-text">
+          <span class="brand-title">BaWSala <span class="arabic-sub">بوصلة</span></span>
+          <span class="brand-badge">Orientation post-bac</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <div id="backend-status" class="status-indicator" title="Statut de l'API SWI-Prolog">
+          <span class="status-dot"></span>
+          <span class="status-label">Vérification...</span>
+        </div>
+        <button id="theme-toggle" class="btn-icon" aria-label="Basculer le mode sombre/clair">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <!-- SECTION 1 : ACCUEIL / HERO SECTION -->
+    <section id="section-hero" class="hero-section">
+      <div class="hero-content">
+        <div class="hero-pill">
+          <span> Orientation post-bac au Maroc</span>
+        </div>
+        <h1 class="hero-title">
+          Votre Boussole Intelligente vers <span class="gradient-text">l'Avenir Post-Bac au Maroc</span>
+        </h1>
+        <p class="hero-description">
+          <strong>BaWSala</strong> analyse votre profil académique complet, évalue plus de 
+          <strong>56 formations d'excellence</strong> (ENSA, ENCG, CPGE, FST, EST, Médecine, Privé) 
+          et vous offre des <strong>recommandations explicables, transparentes et personnalisées</strong>.
+        </p>
+
+        <!-- Stats Counter -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <span class="stat-num">56+</span>
+            <span class="stat-lbl">Formations Réelles</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">12+</span>
+            <span class="stat-lbl">Critères analysés</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">100%</span>
+            <span class="stat-lbl">Choix expliqués</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">Top 5</span>
+            <span class="stat-lbl">Conseils Hiérarchisés</span>
+          </div>
+        </div>
+
+        <div class="hero-cta-group">
+          <button id="btn-start" class="btn btn-primary btn-lg">
+            <span>Commencer mon orientation</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+          <a href="#quick-profiles" class="btn btn-secondary btn-lg">
+            <span>Tester des profils démo</span>
+          </a>
+        </div>
+
+        <!-- Quick Demo Profiles -->
+        <div id="quick-profiles" class="demo-profiles-container">
+          <span class="demo-title"> Profils prédéfinis pour test rapide (1-Clic) :</span>
+          <div class="demo-tags">
+            <button type="button" class="btn-chip" onclick="chargerProfilDemo('sm_elite')">
+               Bac SM (16.8) - Vise Ingénierie
+            </button>
+            <button type="button" class="btn-chip" onclick="chargerProfilDemo('svt_sante')">
+              Bac SVT (15.5) - Vise Médecine/Santé
+            </button>
+            <button type="button" class="btn-chip" onclick="chargerProfilDemo('eco_gestion')">
+              Bac Éco (14.2) - Vise ENCG/Commerce
+            </button>
+            <button type="button" class="btn-chip" onclick="chargerProfilDemo('pc_polyvalent')">
+               Bac PC (12.8) - Vise EST/FST
+            </button>
+            <button type="button" class="btn-chip" onclick="chargerProfilDemo('prive_um6p')">
+               Bac SM (17.2) - Grand Budget & IA
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : FORMULAIRE DU PROFIL BACHELIER -->
+    <section id="section-formulaire" class="form-section">
+      <div class="section-header">
+        <div class="badge-step">Étape 1 sur 2</div>
+        <h2>Renseignez votre Profil de Bachelier</h2>
+        <p>Quelques informations suffisent, BaWSala s’occupe du reste.</p>
+      </div>
+
+      <form id="orientation-form" class="card form-card" novalidate>
+        <!-- Grille 1 : Informations Scolaires Générales -->
+        <div class="form-group-block">
+          <h3 class="block-title">
+            <span class="block-num">1</span>
+            Filière de Baccalauréat & Moyenne Générale
+          </h3>
+          <div class="form-grid-2">
+            <!-- Type de Bac -->
+            <div class="form-field">
+              <label for="type_bac">Type de Baccalauréat <span class="req">*</span></label>
+              <div class="select-wrapper">
+                <select id="type_bac" name="type_bac" required>
+                  <option value="" disabled selected>Sélectionnez votre série de bac...</option>
+                  <option value="sm">Sciences Mathématiques (SM - A ou B)</option>
+                  <option value="spc">Sciences Physiques et Chimiques (PC)</option>
+                  <option value="svt">Sciences de la Vie et de la Terre (SVT)</option>
+                  <option value="eco">Sciences Économiques (Éco)</option>
+                  <option value="tgc">Techniques de Gestion et Comptabilité (TGC)</option>
+                  <option value="stm">Sciences et Technologies Mécaniques (STM)</option>
+                  <option value="ste">Sciences et Technologies Électriques (STE)</option>
+                  <option value="lettres">Lettres et Sciences Humaines</option>
+                </select>
+              </div>
+              <small class="field-hint">Détermine l'admissibilité formelle aux filières.</small>
+            </div>
+
+            <!-- Moyenne Générale -->
+            <div class="form-field">
+              <label for="moyenne">Moyenne Générale du Bac (sur 20) <span class="req">*</span></label>
+              <div class="slider-number-group">
+                <input type="range" id="moyenne_slider" min="10" max="20" step="0.05" value="15.00" class="custom-range" />
+                <div class="number-input-wrap">
+                  <input type="number" id="moyenne" name="moyenne" min="0" max="20" step="0.01" value="15.00" required />
+                  <span class="unit-badge">/ 20</span>
+                </div>
+              </div>
+              <small class="field-hint">Comparée aux seuils indicatifs de présélection.</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grille 2 : Notes par Matière Clé -->
+        <div class="form-group-block">
+          <h3 class="block-title">
+            <span class="block-num">2</span>
+            Notes Détaillées par Matière Clé
+          </h3>
+          <p class="block-sub">Ces notes permettent d'évaluer les points forts et de détecter les risques sur les matières déterminantes.</p>
+          
+          <div class="grades-grid">
+            <div class="grade-item">
+              <label for="note_maths">Mathématiques</label>
+              <div class="number-input-wrap">
+                <input type="number" id="note_maths" min="0" max="20" step="0.25" value="15.0" required />
+                <span class="unit-badge">/ 20</span>
+              </div>
+            </div>
+            <div class="grade-item">
+              <label for="note_physique">Physique-Chimie</label>
+              <div class="number-input-wrap">
+                <input type="number" id="note_physique" min="0" max="20" step="0.25" value="14.5" required />
+                <span class="unit-badge">/ 20</span>
+              </div>
+            </div>
+            <div class="grade-item">
+              <label for="note_svt">SVT (Bio/Géo)</label>
+              <div class="number-input-wrap">
+                <input type="number" id="note_svt" min="0" max="20" step="0.25" value="13.0" required />
+                <span class="unit-badge">/ 20</span>
+              </div>
+            </div>
+            <div class="grade-item">
+              <label for="note_francais">Français</label>
+              <div class="number-input-wrap">
+                <input type="number" id="note_francais" min="0" max="20" step="0.25" value="14.0" required />
+                <span class="unit-badge">/ 20</span>
+              </div>
+            </div>
+            <div class="grade-item">
+              <label for="note_anglais">Anglais</label>
+              <div class="number-input-wrap">
+                <input type="number" id="note_anglais" min="0" max="20" step="0.25" value="15.0" required />
+                <span class="unit-badge">/ 20</span>
+              </div>
+            </div>
+            <div class="grade-item">
+              <label for="note_economie">Économie / Gestion</label>
+              <div class="number-input-wrap">
+                <input type="number" id="note_economie" min="0" max="20" step="0.25" value="12.0" required />
+                <span class="unit-badge">/ 20</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grille 3 : Centres d'Intérêt & Vocation -->
+        <div class="form-group-block">
+          <h3 class="block-title">
+            <span class="block-num">3</span>
+            Centres d'Intérêt & Domaines Professionnels Visés
+          </h3>
+          <p class="block-sub">Sélectionnez au moins un domaine d'affinité pour orienter les scores vocationnels.</p>
+          
+          <div class="interests-grid" id="interests-container">
+            <label class="interest-pill">
+              <input type="checkbox" name="interets" value="informatique" checked />
+              <span class="pill-box">
+                <span class="pill-icon"></span>
+                <span class="pill-title">Informatique, IA & Logiciel</span>
+              </span>
+            </label>
+            <label class="interest-pill">
+              <input type="checkbox" name="interets" value="ingenierie" checked />
+              <span class="pill-box">
+                <span class="pill-icon"></span>
+                <span class="pill-title">Ingénierie & Sciences Appliquées</span>
+              </span>
+            </label>
+            <label class="interest-pill">
+              <input type="checkbox" name="interets" value="technologie" />
+              <span class="pill-box">
+                <span class="pill-icon"></span>
+                <span class="pill-title">Nouvelles Technologies & Innovation</span>
+              </span>
+            </label>
+            <label class="interest-pill">
+              <input type="checkbox" name="interets" value="sante" />
+              <span class="pill-box">
+                <span class="pill-icon"></span>
+                <span class="pill-title">Santé, Médecine & Soins</span>
+              </span>
+            </label>
+            <label class="interest-pill">
+              <input type="checkbox" name="interets" value="gestion" />
+              <span class="pill-box">
+                <span class="pill-icon"></span>
+                <span class="pill-title">Gestion, Audit & Management</span>
+              </span>
+            </label>
+            <label class="interest-pill">
+              <input type="checkbox" name="interets" value="commerce" />
+              <span class="pill-box">
+                <span class="pill-icon"></span>
+                <span class="pill-title">Commerce & Marketing</span>
+              </span>
+            </label>
+            <label class="interest-pill">
+              <input type="checkbox" name="interets" value="finance" />
+              <span class="pill-box">
+                <span class="pill-icon"></span>
+                <span class="pill-title">Finance, Banque & Comptabilité</span>
+              </span>
+            </label>
+            <label class="interest-pill">
+              <input type="checkbox" name="interets" value="biologie" />
+              <span class="pill-box">
+                <span class="pill-icon"></span>
+                <span class="pill-title">Biologie, Chimie & Laboratoire</span>
+              </span>
+            </label>
+            <label class="interest-pill">
+              <input type="checkbox" name="interets" value="mecanique" />
+              <span class="pill-box">
+                <span class="pill-icon"></span>
+                <span class="pill-title">Mécanique, Automobile & Robotique</span>
+              </span>
+            </label>
+            <label class="interest-pill">
+              <input type="checkbox" name="interets" value="genie_civil" />
+              <span class="pill-box">
+                <span class="pill-icon"></span>
+                <span class="pill-title">Génie Civil, BTP & Architecture</span>
+              </span>
+            </label>
+            <label class="interest-pill">
+              <input type="checkbox" name="interets" value="aeronautique" />
+              <span class="pill-box">
+                <span class="pill-icon"></span>
+                <span class="pill-title">Aéronautique & Espace</span>
+              </span>
+            </label>
+            <label class="interest-pill">
+              <input type="checkbox" name="interets" value="recherche" />
+              <span class="pill-box">
+                <span class="pill-icon"></span>
+                <span class="pill-title">Recherche Fondamentale & Sciences</span>
+              </span>
+            </label>
+            <label class="interest-pill">
+              <input type="checkbox" name="interets" value="electronique" />
+              <span class="pill-box">
+                <span class="pill-icon"></span>
+                <span class="pill-title">Électronique & Systèmes embarqués</span>
+              </span>
+            </label>
+            <label class="interest-pill">
+              <input type="checkbox" name="interets" value="telecoms" />
+              <span class="pill-box">
+                <span class="pill-icon"></span>
+                <span class="pill-title">Télécoms & Réseaux</span>
+              </span>
+            </label>
+            <label class="interest-pill">
+              <input type="checkbox" name="interets" value="industrie" />
+              <span class="pill-box">
+                <span class="pill-icon"></span>
+                <span class="pill-title">Industrie & Production</span>
+              </span>
+            </label>
+            <label class="interest-pill">
+              <input type="checkbox" name="interets" value="chimie" />
+              <span class="pill-box">
+                <span class="pill-icon"></span>
+                <span class="pill-title">Chimie & Matériaux</span>
+              </span>
+            </label>
+            <label class="interest-pill">
+              <input type="checkbox" name="interets" value="economie" />
+              <span class="pill-box">
+                <span class="pill-icon"></span>
+                <span class="pill-title">Économie</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Grille 4 : Contraintes Géographiques, Temporelles & Budgétaires -->
+        <div class="form-group-block">
+          <h3 class="block-title">
+            <span class="block-num">4</span>
+            Contraintes & Préférences Personnelles
+          </h3>
+          
+          <div class="constraints-grid">
+            <!-- Villes acceptées -->
+            <div class="form-field full-col">
+              <div class="field-label-row">
+                <label>Villes Acceptées / Mobilité <span class="req">*</span></label>
+                <button type="button" id="btn-toggle-all-cities" class="btn-text">Sélectionner toutes les villes</button>
+              </div>
+              <div class="cities-grid" id="cities-container">
+                <label class="city-check"><input type="checkbox" name="villes" value="marrakech" checked /><span>Marrakech</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="casablanca" checked /><span>Casablanca</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="rabat" checked /><span>Rabat</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="agadir" /><span>Agadir</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="fes" /><span>Fès</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="tanger" /><span>Tanger</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="settat" /><span>Settat</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="meknes" /><span>Meknès</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="safi" /><span>Safi</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="benguerir" /><span>Benguerir</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="oujda" /><span>Oujda</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="kenitra" /><span>Kénitra</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="tetouan" /><span>Tétouan</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="el_jadida" /><span>El Jadida</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="beni_mellal" /><span>Béni Mellal</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="laayoune" /><span>Laâyoune</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="khouribga" /><span>Khouribga</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="mohammedia" /><span>Mohammedia</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="ouarzazate" /><span>Ouarzazate</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="dakhla" /><span>Dakhla</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="al_hoceima" /><span>Al Hoceïma</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="essaouira" /><span>Essaouira</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="nador" /><span>Nador</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="errachidia" /><span>Errachidia</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="ifrane" /><span>Ifrane</span></label>
+                <label class="city-check"><input type="checkbox" name="villes" value="guelmim" /><span>Guelmim</span></label>
+              </div>
+            </div>
+
+            <!-- Durée Maximale -->
+            <div class="form-field">
+              <label for="duree_max">Durée Maximale d'Études</label>
+              <div class="select-wrapper">
+                <select id="duree_max" name="duree_max">
+                  <option value="2">Bac + 2 (DUT, BTS, Prépa)</option>
+                  <option value="3">Bac + 3 (Licence, Bachelor)</option>
+                  <option value="5" selected>Bac + 5 (Ingénieur, Master, Commerce)</option>
+                  <option value="7">Bac + 6 ou 7 (Médecine, Pharmacie, Doctorat)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Statut Public / Privé -->
+            <div class="form-field">
+              <label for="statut_pref">Préférence Statut Établissement</label>
+              <div class="select-wrapper">
+                <select id="statut_pref" name="statut">
+                  <option value="indifferent" selected>Indifférent (Public & Privé)</option>
+                  <option value="public">Public Uniquement (Gratuit)</option>
+                  <option value="prive">Privé Uniquement</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Budget Annuel Maximal -->
+            <div class="form-field full-col">
+              <label for="budget_max">Budget Annuel Maximal de Scolarité</label>
+              <div class="slider-number-group">
+                <input type="range" id="budget_slider" min="0" max="100000" step="5000" value="0" class="custom-range" />
+                <div class="number-input-wrap">
+                  <input type="number" id="budget_max" name="budget_max" min="0" max="200000" step="1000" value="0" />
+                  <span class="unit-badge">DH / an</span>
+                </div>
+              </div>
+              <small class="field-hint">0 DH correspond à l'enseignement supérieur public marocain (entièrement gratuit).</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Boutons d'Action du Formulaire -->
+        <div class="form-actions">
+          <button type="submit" id="btn-submit" class="btn btn-primary btn-xl">
+            <span class="btn-spinner" hidden></span>
+            <span class="btn-text-main">Découvrir mon Top 5</span>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </button>
+          <button type="reset" class="btn btn-outline">Réinitialiser les critères</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SECTION 3 : RÉSULTATS DE L'ORIENTATION -->
+    <section id="section-resultats" class="results-section" hidden>
+      <div class="section-header">
+        <div class="badge-step badge-success">Analyse Terminée</div>
+        <h2>Vos Recommandations Post-Bac Hiérarchisées</h2>
+        <p id="results-summary-text">Voici les formations les mieux adaptées à votre profil.</p>
+        <p class="print-only">BaWSala · Résultats générés le <span id="print-date"></span></p>
+        <button type="button" class="btn btn-secondary results-print-btn" onclick="window.print()">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Imprimer mes résultats</span>
+        </button>
+      </div>
+
+      <!-- Quick Summary Cards -->
+      <div class="summary-stat-bar">
+        <div class="sum-card">
+          <span class="sum-val" id="val-total-eval">56</span>
+          <span class="sum-desc">Formations évaluées</span>
+        </div>
+        <div class="sum-card">
+          <span class="sum-val sum-green" id="val-admissibles">0</span>
+          <span class="sum-desc">Formations admissibles</span>
+        </div>
+        <div class="sum-card">
+          <span class="sum-val sum-orange" id="val-ecartees">0</span>
+          <span class="sum-desc">Formations écartées</span>
+        </div>
+        <div class="sum-card">
+          <span class="sum-val sum-blue" id="val-top5-score">0.0%</span>
+          <span class="sum-desc">Meilleur score</span>
+        </div>
+      </div>
+
+      <!-- Top 5 Cards Container -->
+      <div id="top5-container" class="top5-grid">
+        <!-- Rempli dynamiquement par script_Hiyab_Saloumy.js -->
+      </div>
+
+      <!-- Actions post-résultats -->
+      <div class="post-results-actions">
+        <button type="button" class="btn btn-primary btn-lg" onclick="window.print()">
+          <span> Imprimer mes résultats</span>
+        </button>
+        <button id="btn-restart" class="btn btn-secondary btn-lg">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span>Modifier mon profil / Recommencer</span>
+        </button>
+        <button id="btn-toggle-discarded" class="btn btn-outline btn-lg">
+          <span>Afficher les formations écartées (Pourquoi écartées ?)</span>
+          <span class="chevron-icon">▼</span>
+        </button>
+      </div>
+
+      <!-- Accordéon des formations écartées -->
+      <div id="discarded-section" class="discarded-container card" hidden>
+        <div class="discarded-header">
+          <h3>Formations Écartées par les Filtres Éliminatoires</h3>
+          <p>Ces établissements ont été exclus par des règles strictes (bac non accepté, seuil incompatible ou budget dépassé).</p>
+        </div>
+        <div id="discarded-list" class="discarded-items">
+          <!-- Rempli par script_Hiyab_Saloumy.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 : MODALE D'EXPLICATION DÉTAILLÉE (XAI / POURQUOI ?) -->
+    <div id="modal-explanation" class="modal-backdrop" hidden>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div class="modal-title-group">
+            <span class="modal-kicker">Explication détaillée</span>
+            <h3 id="modal-formation-name">Nom de la Formation</h3>
+          </div>
+          <button id="btn-close-modal" class="btn-close" aria-label="Fermer la boîte de dialogue">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <!-- Carte de Score & Catégorie -->
+          <div class="modal-score-banner">
+            <div class="score-metric">
+              <span class="score-number" id="modal-score-val">0.0</span>
+              <span class="score-label">Score d'adéquation (/ 100)</span>
+            </div>
+            <div class="score-classification">
+              <span id="modal-badge-cat" class="badge-cat badge-realiste">Réaliste</span>
+              <p id="modal-cat-desc" class="cat-explanation">Description de la catégorie...</p>
+            </div>
+          </div>
+
+          <!-- Explication Naturelle Principale -->
+          <div class="modal-section-box">
+            <h4> En résumé</h4>
+            <blockquote id="modal-natural-text" class="natural-quote">
+              Recommandation...
+            </blockquote>
+          </div>
+
+          <!-- Règles Déclenchées par Prolog -->
+          <div class="modal-section-box">
+            <h4> Critères analysés Déclenchées</h4>
+            <div id="modal-rules-list" class="rules-tags-list">
+              <!-- Rempli par JS -->
+            </div>
+          </div>
+
+          <!-- Tableau Comparatif : Profil vs Exigences -->
+          <div class="modal-section-box">
+            <h4> Comparaison Profil Bachelier vs Critères de la Filière</h4>
+            <div class="table-responsive">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th>Critère Évalué</th>
+                    <th>Votre Profil</th>
+                    <th>Critère de la Formation</th>
+                    <th>Verdict</th>
+                  </tr>
+                </thead>
+                <tbody id="modal-comparison-body">
+                  <!-- Rempli par JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Décomposition Détaillée : Raisons, Risques et Alternatives -->
+          <div class="modal-columns-3">
+            <div class="col-box col-reasons">
+              <h5>Raisons de Sélection</h5>
+              <ul id="modal-reasons-list"></ul>
+            </div>
+            <div class="col-box col-risks">
+              <h5> Risques & Vigilance</h5>
+              <ul id="modal-risks-list"></ul>
+            </div>
+            <div class="col-box col-alts">
+              <h5>Alternatives de Repli</h5>
+              <ul id="modal-alts-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="btn-modal-done" class="btn btn-primary">Fermer l'explication</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Legal & Pedagogical Notice -->
+  <footer class="footer">
+    <div class="footer-container"><div class="footer-text">
+      <p><strong>Bon à savoir :</strong> BaWSala est un outil d’aide à la décision. Il ne remplace ni les plateformes officielles d’inscription ni les conseils d’un conseiller d’orientation.</p>
+      <p class="copyright">© 2026 BaWSala</p>
+    </div></div>
+  </footer>
+
+  <script src="script_Hiyab_Saloumy.js"></script>
+</body>
+</html>
